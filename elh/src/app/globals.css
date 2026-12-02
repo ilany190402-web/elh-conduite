@@ -1,0 +1,26 @@
+@tailwind base;@tailwind components;@tailwind utilities;
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+html,body{overflow-x:clip} /* aucun débordement horizontal sur mobile (cercles décoratifs) */
+body{background:#0a0a0a;color:#fff}
+.gold-text{background:linear-gradient(180deg,#FDEC4B,#E09505);-webkit-background-clip:text;color:transparent}
+.carbon{background-image:repeating-linear-gradient(45deg,#ffffff06 0 2px,transparent 2px 6px)}
+:focus-visible{outline:2px solid #FEC204;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.mq-track{animation:mq 32s linear infinite}.mq:hover .mq-track,.mq:focus-within .mq-track{animation-play-state:paused}@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq{overflow-x:auto}.mq-track{animation:none!important}}
+
+/* ——— Système typographique ———
+   Michroma : surtitres, chiffres clés, boutons. Inter extra-gras : tous les titres (lisibles même longs).
+   Doré : actions (boutons), chiffres clés, petits accents. Les titres restent blancs. */
+@layer components {
+  .eyebrow { @apply font-display text-xs uppercase tracking-[0.28em] text-gold; }
+  .title-xl { @apply font-body text-[40px] font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:text-6xl lg:text-7xl; }
+  .title-lg { @apply font-body text-3xl font-extrabold leading-[1.08] tracking-[-0.025em] text-white md:text-5xl; }
+  .title-md { @apply font-body text-2xl font-extrabold leading-tight tracking-[-0.02em] text-white md:text-3xl; }
+  .num { @apply font-display tabular-nums; }
+}
+/* Liseré damier (drapeau à damier), à utiliser avec parcimonie comme séparateur */
+.checker { height: 12px; background: repeating-conic-gradient(#f5f5f5 0 25%, #0a0a0a 0 50%) 0 0 / 12px 12px; opacity: .85; }
+.checker-sm { height: 6px; background: repeating-conic-gradient(#FEC204 0 25%, transparent 0 50%) 0 0 / 6px 6px; opacity: .7; }
+::selection { background: #FEC204; color: #000; }
+.checker-dark { height: 12px; background: repeating-conic-gradient(#000 0 25%, transparent 0 50%) 0 0 / 12px 12px; }
